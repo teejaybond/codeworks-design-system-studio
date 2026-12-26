@@ -4,10 +4,8 @@ Shared visual tokens and starter components for two Laravel stacks.
 
 ## Install from GitHub
 
-Replace `OWNER/REPOSITORY` with the repository path.
-
 ```sh
-npm install github:OWNER/REPOSITORY#v1.0.0
+npm install github:teejaybond/codeworks-design-system-studio#v1.0.0
 ```
 
 Import `@design-system-studio/ui/react` for React components and
