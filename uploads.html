@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uploads | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages"><a class="studio-overview" href="preview.html">Overview</a><details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details><details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details><details class="studio-group" name="studio-sections"><summary class="group-current">Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html" aria-current="page">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details><a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 3B.3 · Uploads</p>
+  <h1>File uploads</h1>
+  <p class="page-intro">Choose files locally to explore the controls. This studio does not send files anywhere.</p>
+  <div class="form-demo-grid">
+    <section class="panel"><h2>File picker</h2>
+      <div class="form-demo-field"><label for="single-file">Project document</label><input class="studio-file-input" id="single-file" type="file"><label class="studio-file-trigger" for="single-file">Choose file</label><small>Select one file.</small></div>
+      <ul class="demo-upload-list" data-for="single-file" aria-live="polite"></ul>
+    </section>
+    <section class="panel"><h2>Drag and drop</h2>
+      <div class="demo-upload-zone" id="drop">
+        <span class="upload-symbol" aria-hidden="true">↑</span>
+        <strong>Drop files here</strong>
+        <input class="studio-file-input" id="multi-file" type="file" multiple>
+        <label class="studio-file-trigger" for="multi-file">Browse files</label>
+      </div>
+      <ul class="demo-upload-list" data-for="multi-file" aria-live="polite"></ul>
+    </section>
+  </div>
+</main>
+<script>
+const theme = document.getElementById('theme');
+function applyTheme(dark) {
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  document.body.style.background = dark ? '#142033' : '';
+  document.body.style.color = dark ? '#edf2fa' : '';
+  document.querySelectorAll('.panel').forEach(el => { el.style.background = dark ? '#202d42' : ''; el.style.borderColor = dark ? '#36465e' : ''; });
+  theme.textContent = dark ? 'Light preview' : 'Dark preview';
+  theme.setAttribute('aria-pressed', String(dark));
+}
+try { applyTheme(localStorage.getItem('studio-theme') === 'dark'); } catch(e) { applyTheme(false); }
+theme.addEventListener('click', () => {
+  const dark = document.body.dataset.theme !== 'dark';
+  applyTheme(dark);
+  try { localStorage.setItem('studio-theme', dark ? 'dark' : 'light'); } catch(e) {}
+});
+function render(input) {
+  const list = document.querySelector('[data-for="' + input.id + '"]');
+  list.replaceChildren();
+  Array.from(input.files).forEach((file, index) => {
+    const item = document.createElement('li'), name = document.createElement('span'), remove = document.createElement('button');
+    name.textContent = file.name; remove.textContent = 'Remove'; remove.type = 'button';
+    remove.onclick = () => {
+      const transfer = new DataTransfer();
+      Array.from(input.files).filter((_, i) => i !== index).forEach(f => transfer.items.add(f));
+      input.files = transfer.files; render(input);
+    };
+    item.append(name, remove); list.append(item);
+  });
+}
+document.querySelectorAll('input[type=file]').forEach(input => input.addEventListener('change', () => render(input)));
+const zone = document.getElementById('drop'), input = document.getElementById('multi-file');
+zone.addEventListener('dragover', e => { e.preventDefault(); zone.dataset.dragging = 'true'; });
+zone.addEventListener('dragleave', e => { if (!zone.contains(e.relatedTarget)) zone.dataset.dragging = 'false'; });
+zone.addEventListener('drop', e => { e.preventDefault(); zone.dataset.dragging = 'false'; input.files = e.dataTransfer.files; render(input); });
+</script>
+</body>
+</html>

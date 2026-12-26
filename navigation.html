@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages">
+    <a class="studio-overview" href="preview.html">Overview</a>
+    <details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details>
+    <a href="navigation.html" aria-current="page">Navigation</a>
+  <a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 4 · Navigation</p>
+  <h1>Navigation patterns</h1>
+  <section class="workspace-preview" aria-label="Application navigation preview">
+    <div class="workspace-top"><span class="workspace-logo">N</span><strong>Northstar Workspace</strong><span class="workspace-user">AM</span></div>
+    <div class="workspace-body">
+      <nav class="workspace-sidebar" aria-label="Workspace preview">
+        <span class="workspace-caption">Workspace</span>
+        <button type="button" data-workspace="Overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg> Overview</button>
+        <button type="button" data-workspace="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Projects</button>
+        <button type="button" data-workspace="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></svg> Settings</button>
+      </nav>
+      <div class="workspace-content"><div class="workspace-caption">Workspace / <span id="workspace-crumb">Overview</span></div>
+        <h2 id="workspace-title">Overview</h2><p id="workspace-description">Your workspace at a glance.</p>
+        <div class="workspace-metrics"><div><small>Active projects</small><strong>12</strong></div><div><small>Team members</small><strong>28</strong></div></div>
+      </div>
+    </div>
+  </section>
+  <h2>Component examples</h2>
+  <div class="form-demo-grid">
+    <section class="panel"><h2>Sidebar</h2>
+      <button type="button" id="collapse" aria-expanded="true">Collapse sidebar</button>
+      <nav class="demo-side" id="side" aria-label="Example sidebar">
+        <button aria-current="page">Overview</button><button>Projects</button><button>Settings</button>
+      </nav>
+    </section>
+    <section class="panel"><h2>Navbar & breadcrumbs</h2>
+      <nav class="demo-navbar" aria-label="Example navbar"><strong>Workspace</strong><button>Projects</button><button>Team</button></nav>
+      <p class="demo-crumbs">Workspace / Projects / Overview</p>
+    </section>
+    <section class="panel"><h2>Tabs</h2>
+      <div class="demo-tabs" role="tablist" aria-label="Project views">
+        <button role="tab" id="tab-overview" aria-controls="tab-panel" aria-selected="true">Overview</button>
+        <button role="tab" id="tab-activity" aria-controls="tab-panel" aria-selected="false" tabindex="-1">Activity</button>
+        <button role="tab" id="tab-settings" aria-controls="tab-panel" aria-selected="false" tabindex="-1">Settings</button>
+      </div>
+      <p id="tab-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">Project overview content.</p>
+    </section>
+    <section class="panel"><h2>Pagination & steps</h2>
+      <div class="demo-pagination"><button id="prev">Previous</button><span id="page-number" aria-live="polite">1 / 5</span><button id="next">Next</button></div>
+      <ol class="demo-steps"><li>1 · Details</li><li>2 · Review</li><li>3 · Complete</li></ol>
+    </section>
+    <section class="panel"><h2>Menus & commands</h2>
+      <details class="demo-menu"><summary>Actions</summary><button id="menu-action">Copy reference</button></details>
+      <button id="open-commands">Open command palette</button>
+      <p id="menu-result" role="status"></p>
+    </section>
+  </div>
+  <dialog id="commands" class="demo-command" aria-label="Command palette">
+    <label for="command-search">Search commands</label><input id="command-search" placeholder="Search…">
+    <div id="command-list"><button>Open projects</button><button>Open settings</button><button>Open activity</button></div>
+    <button id="close-commands">Close</button>
+  </dialog>
+</main>
+<script>
+document.querySelectorAll('[data-workspace]').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-workspace]').forEach(b => b.removeAttribute('aria-current'));
+  button.setAttribute('aria-current', 'page');
+  const title = button.dataset.workspace;
+  document.getElementById('workspace-title').textContent = title;
+  document.getElementById('workspace-crumb').textContent = title;
+  document.getElementById('workspace-description').textContent = {Overview:'Your workspace at a glance.', Projects:'Explore your workspace projects.', Settings:'Manage your workspace preferences.'}[title];
+}));
+const theme = document.getElementById('theme');
+function applyTheme(dark) {
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  document.body.style.background = dark ? '#142033' : '';
+  document.body.style.color = dark ? '#edf2fa' : '';
+  document.querySelectorAll('.panel').forEach(el => { el.style.background = dark ? '#202d42' : ''; el.style.borderColor = dark ? '#36465e' : ''; });
+  theme.textContent = dark ? 'Light preview' : 'Dark preview'; theme.setAttribute('aria-pressed', String(dark));
+}
+try { applyTheme(localStorage.getItem('studio-theme') === 'dark'); } catch(e) { applyTheme(false); }
+theme.onclick = () => { const dark = document.body.dataset.theme !== 'dark'; applyTheme(dark); try { localStorage.setItem('studio-theme', dark ? 'dark' : 'light'); } catch(e) {} };
+const collapse = document.getElementById('collapse'), side = document.getElementById('side');
+collapse.onclick = () => { side.hidden = !side.hidden; collapse.textContent = side.hidden ? 'Expand sidebar' : 'Collapse sidebar'; collapse.setAttribute('aria-expanded', String(!side.hidden)); };
+side.querySelectorAll('button').forEach(button => button.onclick = () => { side.querySelectorAll('button').forEach(b => b.removeAttribute('aria-current')); button.setAttribute('aria-current','page'); });
+const tabs = Array.from(document.querySelectorAll('[role=tab]')), panel = document.getElementById('tab-panel');
+function selectTab(index) {
+  tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; });
+  panel.setAttribute('aria-labelledby', tabs[index].id); panel.textContent = 'Project ' + tabs[index].textContent.toLowerCase() + ' content.';
+}
+tabs.forEach((tab, i) => {
+  tab.onclick = () => selectTab(i);
+  tab.onkeydown = e => { if (['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) { e.preventDefault(); const n = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length-1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length; selectTab(n); tabs[n].focus(); } };
+});
+let page = 1;
+function updatePage() { document.getElementById('page-number').textContent = page + ' / 5'; document.getElementById('prev').disabled = page === 1; document.getElementById('next').disabled = page === 5; }
+document.getElementById('prev').onclick = () => { page = Math.max(1, page-1); updatePage(); };
+document.getElementById('next').onclick = () => { page = Math.min(5, page+1); updatePage(); }; updatePage();
+document.getElementById('menu-action').onclick = () => { document.getElementById('menu-result').textContent = 'Copy reference selected.'; document.querySelector('.demo-menu').open = false; };
+const dialog = document.getElementById('commands'), search = document.getElementById('command-search');
+document.getElementById('open-commands').onclick = () => dialog.showModal();
+document.getElementById('close-commands').onclick = () => dialog.close();
+search.oninput = () => document.querySelectorAll('#command-list button').forEach(b => b.hidden = !b.textContent.toLowerCase().includes(search.value.toLowerCase()));
+document.querySelectorAll('#command-list button').forEach(b => b.onclick = () => { document.getElementById('menu-result').textContent = b.textContent + ' selected.'; dialog.close(); });
+dialog.onclose = () => { search.value = ''; search.dispatchEvent(new Event('input')); };
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages"><a class="studio-overview" href="preview.html">Overview</a><details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details><details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details><details class="studio-group" name="studio-sections"><summary class="group-current">Forms</summary><div class="studio-menu"><a href="forms.html" aria-current="page">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details><a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 3A · Forms</p>
+  <h1>Form essentials</h1>
+  <p class="page-intro">Explore the controls, keyboard focus and validation states.</p>
+  <div class="form-demo-grid">
+    <section class="panel">
+      <h2>Text fields</h2>
+      <div class="form-demo-field"><label for="project">Project name</label><input id="project" placeholder="e.g. Northstar"><small>Choose a name your team will recognize.</small></div>
+      <div class="form-demo-field"><label for="bio">Description</label><textarea id="bio" rows="4" placeholder="Describe your project"></textarea></div>
+      <div class="form-demo-field"><label for="password">Password</label><div class="demo-password"><input type="password" id="password" autocomplete="current-password"><button type="button" id="reveal" aria-pressed="false">Show</button></div></div>
+    </section>
+    <section class="panel">
+      <h2>Selection</h2>
+      <div class="form-demo-field"><label for="team">Team</label><select id="team"><option value="">Choose a team</option><option>Design</option><option>Engineering</option><option>Operations</option></select></div>
+      <fieldset class="demo-choices"><legend>Visibility</legend><label><input type="radio" name="visibility" checked> Private</label><label><input type="radio" name="visibility"> Workspace</label></fieldset>
+      <label class="demo-switch-label"><input type="checkbox" role="switch" class="demo-switch"> Email notifications</label>
+    </section>
+    <section class="panel">
+      <h2>Field states</h2>
+      <div class="form-demo-field"><label for="invalid">Email address</label><input id="invalid" value="invalid-address" aria-invalid="true" aria-describedby="invalid-error"><small id="invalid-error" class="demo-error">Enter a valid email address.</small></div>
+      <div class="form-demo-field"><label for="disabled">Workspace ID</label><input id="disabled" value="WS-1024" disabled></div>
+    </section>
+  </div>
+</main>
+<script>
+const theme = document.getElementById('theme');
+function applyTheme(dark) {
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  document.body.style.background = dark ? '#142033' : '';
+  document.body.style.color = dark ? '#edf2fa' : '';
+  document.querySelectorAll('.panel').forEach(el => { el.style.background = dark ? '#202d42' : ''; el.style.borderColor = dark ? '#36465e' : ''; });
+  theme.textContent = dark ? 'Light preview' : 'Dark preview';
+  theme.setAttribute('aria-pressed', String(dark));
+}
+try { applyTheme(localStorage.getItem('studio-theme') === 'dark'); } catch(e) { applyTheme(false); }
+theme.addEventListener('click', () => {
+  const dark = document.body.dataset.theme !== 'dark';
+  applyTheme(dark);
+  try { localStorage.setItem('studio-theme', dark ? 'dark' : 'light'); } catch(e) {}
+});
+document.getElementById('reveal').addEventListener('click', function () {
+  const input = document.getElementById('password');
+  const visible = input.type === 'password';
+  input.type = visible ? 'text' : 'password';
+  this.textContent = visible ? 'Hide' : 'Show';
+  this.setAttribute('aria-pressed', String(visible));
+});
+</script>
+</body>
+</html>

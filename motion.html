@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Icons & motion | Design System Studio</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css"></head>
+<body><main><header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+<nav class="studio-nav" aria-label="Studio pages"><a class="studio-overview" href="preview.html">Overview</a><details class="studio-group" name="studio-sections"><summary class="group-current">Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html" aria-current="page">Icons & motion</a></div></details><details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details><details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details><a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+<p class="eyebrow page-intro">Foundations · Icons & motion</p>
+<h2>Icons</h2>
+<section class="panel"><div class="icon-row">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Check" role="img"><path d="m5 12 4 4L19 6"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Close" role="img"><path d="m6 6 12 12M18 6 6 18"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Search" role="img"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Menu" role="img"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Chevron" role="img"><path d="m6 9 6 6 6-6"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Sun" role="img"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-label="Moon" role="img"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-label="Plus" role="img"><path d="M12 5v14M5 12h14"/></svg>
+</div><p>24 px outline icons with a consistent stroke.</p></section>
+<h2>Motion and responsive layout</h2>
+<div class="foundation-grid">
+<section class="panel"><h3>Motion</h3><button class="motion-sample">Hover or focus</button><p>120 ms fast · 200 ms normal. Reduced motion is respected.</p></section>
+<section class="panel"><h3>Breakpoints</h3><p>xs 480 · sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536 px</p><p>Resize the window to see the layout adapt.</p></section>
+</div>
+
+</main><script>function showAction(message){document.getElementById('action').textContent=message}
+const theme=document.getElementById('theme');
+function applyTheme(dark){document.body.dataset.theme=dark?'dark':'light';document.body.style.background=dark?'#142033':'';document.body.style.color=dark?'#edf2fa':'';document.querySelectorAll('.panel,.tile').forEach(el=>{el.style.background=dark?'#202d42':'';el.style.borderColor=dark?'#36465e':''});theme.textContent=dark?'Light preview':'Dark preview';theme.setAttribute('aria-pressed',String(dark))}
+try{applyTheme(localStorage.getItem('studio-theme')==='dark')}catch(e){applyTheme(false)}
+theme.addEventListener('click',()=>{const dark=document.body.dataset.theme!=='dark';applyTheme(dark);try{localStorage.setItem('studio-theme',dark?'dark':'light')}catch(e){}});</script></body></html>

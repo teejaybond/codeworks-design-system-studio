@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Date & time | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages"><a class="studio-overview" href="preview.html">Overview</a><details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details><details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details><details class="studio-group" name="studio-sections"><summary class="group-current">Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html" aria-current="page">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details><a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 3B.2 · Date & time</p>
+  <h1>Date and time controls</h1>
+  <p class="page-intro">Pick dates and times using your browser's accessible native controls.</p>
+  <div class="form-demo-grid">
+    <section class="panel"><h2>Date picker</h2>
+      <div class="form-demo-field"><label for="date">Start date</label><input type="date" id="date"><small>Choose a calendar date.</small></div>
+    </section>
+    <section class="panel"><h2>Time picker</h2>
+      <div class="form-demo-field"><label for="time">Meeting time</label><input type="time" id="time"><small>Time uses your browser's locale.</small></div>
+    </section>
+    <section class="panel"><h2>Date range</h2>
+      <fieldset class="demo-date-range"><legend>Booking period</legend>
+        <div class="form-demo-field"><label for="start">Start date</label><input type="date" id="start"></div>
+        <div class="form-demo-field"><label for="end">End date</label><input type="date" id="end"></div>
+      </fieldset>
+      <p id="range-status" aria-live="polite">Choose a start and end date.</p>
+    </section>
+    <section class="panel"><h2>Field states</h2>
+      <div class="form-demo-field"><label for="invalid-date">Invalid date</label><input type="date" id="invalid-date" aria-invalid="true" aria-describedby="date-error"><small class="demo-error" id="date-error">Choose a valid date.</small></div>
+      <div class="form-demo-field"><label for="disabled-time">Unavailable time</label><input type="time" id="disabled-time" disabled></div>
+    </section>
+  </div>
+</main>
+<script>
+const theme = document.getElementById('theme');
+function applyTheme(dark) {
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  document.body.style.background = dark ? '#142033' : '';
+  document.body.style.color = dark ? '#edf2fa' : '';
+  document.querySelectorAll('.panel').forEach(el => { el.style.background = dark ? '#202d42' : ''; el.style.borderColor = dark ? '#36465e' : ''; });
+  theme.textContent = dark ? 'Light preview' : 'Dark preview';
+  theme.setAttribute('aria-pressed', String(dark));
+}
+try { applyTheme(localStorage.getItem('studio-theme') === 'dark'); } catch(e) { applyTheme(false); }
+theme.addEventListener('click', () => {
+  const dark = document.body.dataset.theme !== 'dark';
+  applyTheme(dark);
+  try { localStorage.setItem('studio-theme', dark ? 'dark' : 'light'); } catch(e) {}
+});
+const start = document.getElementById('start'), end = document.getElementById('end');
+function updateRange() {
+  start.max = end.value;
+  end.min = start.value;
+  document.getElementById('range-status').textContent = start.value && end.value ? start.value + ' to ' + end.value : 'Choose a start and end date.';
+}
+start.addEventListener('input', updateRange);
+end.addEventListener('input', updateRange);
+</script>
+</body>
+</html>

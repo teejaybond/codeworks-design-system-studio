@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Actions | Design System Studio</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css"></head>
+<body><main><header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+<nav class="studio-nav" aria-label="Studio pages"><a class="studio-overview" href="preview.html">Overview</a><details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details><details class="studio-group" name="studio-sections"><summary class="group-current">Core UI</summary><div class="studio-menu"><a href="actions.html" aria-current="page">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details><details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details><a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+<p class="eyebrow page-intro">Core UI · Actions</p>
+<h2>Components</h2>
+
+<section class="panel">
+<div class="demo-label">Buttons and icon buttons</div>
+<div class="row">
+<button class="primary" onclick="showAction('Primary selected')">Primary</button>
+<button onclick="showAction('Secondary selected')">Secondary</button>
+<button onclick="showAction('Outline selected')">Outline</button>
+<button style="border-color:transparent;background:transparent" onclick="showAction('Ghost selected')">Ghost</button>
+<button style="background:#b91c1c;color:white" onclick="showAction('Danger selected')">Danger</button>
+<button disabled style="opacity:.5">Disabled</button>
+<button aria-label="Add item" onclick="showAction('Add selected')">＋</button>
+</div>
+<div class="demo-label">Sizes and loading</div>
+<div class="row"><button style="font-size:12px;padding:6px 12px">Small</button><button>Medium</button><button style="font-size:18px;padding:12px 22px">Large</button><button disabled aria-busy="true">◌ Loading</button></div>
+<div class="demo-label">Button group</div>
+<div class="row" role="group" aria-label="View mode"><button onclick="showAction('List view')">List</button><button onclick="showAction('Grid view')">Grid</button></div>
+<p id="action" aria-live="polite">Select an action to preview feedback.</p>
+</section>
+
+</main><script>function showAction(message){document.getElementById('action').textContent=message}
+const theme=document.getElementById('theme');
+function applyTheme(dark){document.body.dataset.theme=dark?'dark':'light';document.body.style.background=dark?'#142033':'';document.body.style.color=dark?'#edf2fa':'';document.querySelectorAll('.panel,.tile').forEach(el=>{el.style.background=dark?'#202d42':'';el.style.borderColor=dark?'#36465e':''});theme.textContent=dark?'Light preview':'Dark preview';theme.setAttribute('aria-pressed',String(dark))}
+try{applyTheme(localStorage.getItem('studio-theme')==='dark')}catch(e){applyTheme(false)}
+theme.addEventListener('click',()=>{const dark=document.body.dataset.theme!=='dark';applyTheme(dark);try{localStorage.setItem('studio-theme',dark?'dark':'light')}catch(e){}});</script></body></html>

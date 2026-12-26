@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tables | Design System Studio</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css"></head>
+<body><main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+<nav class="studio-nav" aria-label="Studio pages">
+    <a class="studio-overview" href="preview.html">Overview</a>
+    <details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details>
+    <a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary class="group-current">Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html" aria-current="page">Tables</a><a href="import.html">File import</a></div></details>
+  <a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Data display · Tables</p><h1>Record tables</h1>
+  <p class="page-intro">Search, filter, sort and select records across pages.</p>
+  <section class="panel data-preview">
+    <h2>Project directory</h2>
+    <div class="data-preview-toolbar"><label for="records-search" class="sr-only">Search projects</label><input id="records-search" type="search" placeholder="Search projects…">
+      <label for="status-filter" class="sr-only">Filter status</label><select id="status-filter"><option value="">All statuses</option><option>Active</option><option>Review</option><option>Planning</option></select>
+      <span id="selection-count" aria-live="polite">0 selected</span>
+    </div>
+    <div class="studio-table-wrap"><table class="studio-table"><caption class="sr-only">Project records</caption>
+      <thead><tr><th scope="col"><input type="checkbox" id="select-page" aria-label="Select current page"></th>
+        <th scope="col"><button data-sort="name">Project ↕</button></th><th scope="col"><button data-sort="team">Team ↕</button></th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+      <tbody id="record-rows"></tbody>
+    </table></div>
+    <div class="table-pages"><button id="previous">Previous</button><span id="page-info" aria-live="polite"></span><button id="next">Next</button></div>
+  </section>
+  <dialog id="record-dialog" class="studio-dialog" aria-labelledby="record-title">
+    <div class="studio-dialog-head"><h2 id="record-title"></h2><button id="record-close" aria-label="Close dialog">×</button></div>
+    <p id="record-description"></p>
+    <form id="record-form" class="import-fields">
+      <label>Project name<input id="edit-name" required></label>
+      <label>Team<input id="edit-team" required></label>
+      <label>Status<select id="edit-status"><option>Active</option><option>Review</option><option>Planning</option></select></label>
+    </form>
+    <div class="studio-dialog-actions"><button id="record-cancel">Cancel</button><button class="primary" id="record-confirm">Confirm</button></div>
+  </dialog>
+  <p id="record-feedback" role="status"></p>
+</main>
+<script src="studio-runtime.js"></script><script src="tables-demo.js"></script>
+</body></html>

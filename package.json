@@ -1,0 +1,41 @@
+{
+  "name": "@design-system-studio/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "react", "blade", "alpine", "shared", "!shared/*.test.mjs",
+    "foundation.css", "tokens.css", "dist/design-system.css",
+    "README.md", "INTEGRATION.md", "RELEASE.md", "QUALITY.md", "examples"
+  ],
+  "exports": {
+    "./react": "./react/index.ts",
+    "./styles.css": "./dist/design-system.css",
+    "./tailwind.css": "./tokens.css",
+    "./alpine/search-palette": "./alpine/search-palette.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "test": "node --test shared/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "build:css": "tailwindcss -i tokens.css -o dist/design-system.css --minify",
+    "build": "npm run typecheck && npm run build:css && node shared/check-css-build.mjs",
+    "release:pack": "npm test && npm run build && node shared/package-release.mjs"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "dependencies": {
+    "@inertiajs/react": "^2.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.0"
+  }
+}

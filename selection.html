@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selection | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages"><a class="studio-overview" href="preview.html">Overview</a><details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details><details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details><details class="studio-group" name="studio-sections"><summary class="group-current">Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html" aria-current="page">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details><a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details><a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 3B.1 · Selection</p>
+  <h1>Search and select</h1>
+  <p class="page-intro">Type to filter options. Use the arrow keys and Enter to select, or Escape to close.</p>
+  <div class="form-demo-grid">
+    <section class="panel">
+      <h2>Searchable select</h2>
+      <div class="form-demo-field"><label for="country">Country</label>
+        <div class="ds-combobox" data-selection="single">
+          <div class="ds-combobox-control"><input id="country" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="country-list" placeholder="Search countries…"></div>
+          <ul id="country-list" class="ds-options" role="listbox" aria-label="Country" hidden></ul>
+        </div>
+        <small>Choose one country.</small>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Multi-select</h2>
+      <div class="form-demo-field"><label for="skills">Skills</label>
+        <div class="ds-combobox" data-selection="multiple">
+          <div class="ds-combobox-control"><input id="skills" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="skills-list" placeholder="Search skills…"></div>
+          <ul id="skills-list" class="ds-options" role="listbox" aria-label="Skills" aria-multiselectable="true" hidden></ul>
+        </div>
+        <small>Select multiple skills and remove them using ×.</small>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="selection-demo.js"></script>
+</body>
+</html>

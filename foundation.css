@@ -1,0 +1,103 @@
+/* Shared CSS tokens. No build step is required for this file. */
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ds-color-brand-50: #eeedff;
+  --ds-color-brand-600: #5546d9;
+  --ds-color-brand-700: #4234b5;
+  --ds-color-focus: #5546d9;
+  --ds-color-accent: #087e83;
+  --ds-color-success: #167448;
+  --ds-color-ink: #18243b;
+  --ds-color-muted: #53647b;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-alt: #f8f9fd;
+  --ds-color-canvas: #f3f6fa;
+  --ds-color-line: #dce3ed;
+  --ds-color-danger: #b91c1c;
+  --ds-color-warning: #92400e;
+  --ds-color-danger-surface: #fef2f2;
+  --ds-color-warning-surface: #fffbeb;
+  --ds-color-success-surface: #ecfdf5;
+  --ds-radius-control: 0.75rem;
+  --ds-radius-panel: 1.5rem;
+  --ds-radius-pill: 999px;
+  --ds-spacing-1: 0.25rem;
+  --ds-spacing-2: 0.5rem;
+  --ds-spacing-3: 0.75rem;
+  --ds-spacing-4: 1rem;
+  --ds-spacing-6: 1.5rem;
+  --ds-spacing-8: 2rem;
+  --ds-spacing-12: 3rem;
+  --ds-shadow-panel: 0 2px 4px rgb(24 36 59 / .025), 0 12px 32px rgb(24 36 59 / .045);
+  --ds-shadow-overlay: 0 8px 20px rgb(24 36 59 / .08), 0 24px 60px rgb(24 36 59 / .16);
+  --ds-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ds-color-blue: #346bc3;
+  --ds-color-blue-soft: #e8f0ff;
+  --ds-color-teal-soft: #e2f5f2;
+  --ds-color-brand-strong: #4937c5;
+  --ds-layout-max: 137.5rem;
+  --ds-layout-gutter: clamp(1.25rem, 2.4vw, 2.5rem);
+  --ds-layout-gap: clamp(.875rem, 1.15vw, 1.375rem);
+  --ds-section-gap: clamp(1rem, 1.4vw, 1.5rem);
+  --ds-duration-fast: 120ms;
+  --ds-duration-normal: 200ms;
+  --ds-ease: cubic-bezier(.2, 0, 0, 1);
+  --ds-text-display: clamp(2.25rem, 5vw, 3.75rem);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-color-brand-50: #292650;
+  --ds-color-brand-700: #bcb6ff;
+  --ds-color-focus: #bcb6ff;
+  --ds-color-accent: #5bd3dd;
+  --ds-color-success: #6ee7a8;
+  --ds-color-ink: #edf2fa;
+  --ds-color-muted: #a9b6cb;
+  --ds-color-surface: #202d42;
+  --ds-color-surface-alt: #242d42;
+  --ds-color-canvas: #142033;
+  --ds-color-line: #36465e;
+  --ds-color-danger: #fca5a5;
+  --ds-color-warning: #fcd34d;
+  --ds-color-danger-surface: #401f29;
+  --ds-color-warning-surface: #382c19;
+  --ds-color-success-surface: #15382b;
+  --ds-color-blue: #a8c5ff;
+  --ds-color-blue-soft: #223859;
+  --ds-color-teal-soft: #173b3c;
+  --ds-color-brand-strong: #6a59e7;
+}
+/* Re-resolve aliases at theme boundaries for nested previews. */
+:root, [data-theme] {
+  --color-brand-50: var(--ds-color-brand-50);
+  --color-brand-600: var(--ds-color-brand-600);
+  --color-brand-700: var(--ds-color-brand-700);
+  --color-accent: var(--ds-color-accent);
+  --color-success: var(--ds-color-success);
+  --color-ink: var(--ds-color-ink);
+  --color-muted: var(--ds-color-muted);
+  --color-surface: var(--ds-color-surface);
+  --color-canvas: var(--ds-color-canvas);
+  --color-line: var(--ds-color-line);
+  --color-danger: var(--ds-color-danger);
+  --color-warning: var(--ds-color-warning);
+  --color-danger-surface: var(--ds-color-danger-surface);
+  --color-warning-surface: var(--ds-color-warning-surface);
+  --color-success-surface: var(--ds-color-success-surface);
+  --radius-control: var(--ds-radius-control);
+  --radius-panel: var(--ds-radius-panel);
+  --radius-pill: var(--ds-radius-pill);
+  --spacing-1: var(--ds-spacing-1);
+  --spacing-2: var(--ds-spacing-2);
+  --spacing-3: var(--ds-spacing-3);
+  --spacing-4: var(--ds-spacing-4);
+  --spacing-6: var(--ds-spacing-6);
+  --spacing-8: var(--ds-spacing-8);
+  --spacing-12: var(--ds-spacing-12);
+  --shadow-panel: var(--ds-shadow-panel);
+  --shadow-overlay: var(--ds-shadow-overlay);
+  --font-sans: var(--ds-font-sans);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --ds-duration-fast: 0ms; --ds-duration-normal: 0ms; }
+}

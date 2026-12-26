@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data display | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages">
+    <a class="studio-overview" href="preview.html">Overview</a>
+    <details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details>
+    <a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary class="group-current">Data display</summary><div class="studio-menu"><a href="data-display.html" aria-current="page">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details>
+  <a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 6 · Data display</p>
+  <h1>Data display</h1>
+  <p class="page-intro">Explore data tables, metrics and activity patterns with sample workspace data.</p>
+  <div class="metric-grid">
+    <section class="studio-metric"><span>Active projects</span><strong>12</strong><small><b class="metric-trend">+2</b> Across 4 teams</small>
+      <svg class="metric-spark" viewBox="0 0 100 36" aria-hidden="true"><path d="M2 30 18 25 32 28 47 17 62 20 78 8 98 4"/></svg>
+    </section>
+    <section class="studio-metric"><span>Team members</span><strong>28</strong><small>Workspace directory</small>
+      <svg class="metric-spark teal" viewBox="0 0 100 36" aria-hidden="true"><path d="M2 29 20 28 34 19 50 21 67 15 82 17 98 7"/></svg>
+    </section>
+    <section class="studio-metric"><span>Completion rate</span><strong>86%</strong><small>Current reporting period</small>
+      <svg class="metric-spark" viewBox="0 0 100 36" aria-hidden="true"><path d="M2 30 18 22 35 24 49 16 65 18 80 8 98 6"/></svg>
+    </section>
+  </div>
+  <section class="panel data-preview"><h2>Project directory</h2>
+    <div class="data-preview-toolbar"><label for="table-search" class="sr-only">Search projects</label><input id="table-search" type="search" placeholder="Search projects…"><span id="record-count" aria-live="polite"></span></div>
+    <div class="studio-table-wrap"><table class="studio-table"><caption class="sr-only">Project directory</caption>
+      <thead><tr><th scope="col"><button data-sort="name">Project ↕</button></th><th scope="col"><button data-sort="team">Team ↕</button></th><th scope="col">Status</th><th scope="col"><button data-sort="progress">Progress ↕</button></th></tr></thead>
+      <tbody id="project-rows"></tbody>
+    </table></div>
+  </section>
+  <div class="form-demo-grid">
+    <section class="panel"><h2>Activity timeline</h2><ol class="studio-timeline"><li><strong>Project updated</strong><small>Today · Alex Morgan</small></li><li><strong>Review completed</strong><small>Yesterday · Design team</small></li><li><strong>Workspace created</strong><small>Monday · Admin</small></li></ol></section>
+    <section class="panel"><h2>Details & disclosure</h2><dl class="studio-details"><div><dt>Workspace</dt><dd>Northstar</dd></div><div><dt>Owner</dt><dd>Alex Morgan</dd></div></dl>
+      <details class="studio-accordion"><summary>About this workspace</summary><p>A shared space for project planning and reviews.</p></details>
+    </section>
+    <section class="panel"><h2>Code block</h2><pre class="studio-code"><code>const projects = await fetch('/projects');</code></pre></section>
+  </div>
+  <section class="panel gallery-preview"><h2>Image gallery</h2>
+    <div class="studio-gallery">
+      <figure><img src="icons/sample-iris.svg" alt="Iris abstract landscape"><figcaption>Iris</figcaption></figure>
+      <figure><img src="icons/sample-teal.svg" alt="Teal abstract landscape"><figcaption>Teal</figcaption></figure>
+      <figure><img src="icons/sample-slate.svg" alt="Slate abstract landscape"><figcaption>Slate</figcaption></figure>
+    </div>
+  </section>
+</main>
+<script>
+const theme = document.getElementById('theme');
+function applyTheme(dark) {
+  document.body.dataset.theme = dark ? 'dark' : 'light';
+  document.body.style.background = dark ? '#142033' : '';
+  document.body.style.color = dark ? '#edf2fa' : '';
+  document.querySelectorAll('.panel').forEach(el => { el.style.background = dark ? '#202d42' : ''; el.style.borderColor = dark ? '#36465e' : ''; });
+  theme.textContent = dark ? 'Light preview' : 'Dark preview'; theme.setAttribute('aria-pressed', String(dark));
+}
+try { applyTheme(localStorage.getItem('studio-theme') === 'dark'); } catch(e) { applyTheme(false); }
+theme.onclick = () => { const dark = document.body.dataset.theme !== 'dark'; applyTheme(dark); try { localStorage.setItem('studio-theme', dark ? 'dark' : 'light'); } catch(e) {} };
+const projects = [
+  {name:'Northstar',team:'Design',status:'Active',progress:78},
+  {name:'Atlas',team:'Engineering',status:'Active',progress:62},
+  {name:'Aurora',team:'Research',status:'Review',progress:92},
+  {name:'Harbor',team:'Operations',status:'Planning',progress:24}
+];
+let sortKey = 'name', direction = 1;
+const search = document.getElementById('table-search'), tbody = document.getElementById('project-rows');
+function render() {
+  const rows = projects.filter(p => Object.values(p).join(' ').toLowerCase().includes(search.value.toLowerCase().trim()))
+    .sort((a,b) => direction * (typeof a[sortKey] === 'number' ? a[sortKey] - b[sortKey] : a[sortKey].localeCompare(b[sortKey])));
+  tbody.replaceChildren();
+  rows.forEach(p => {
+    const tr = document.createElement('tr');
+    [p.name,p.team,p.status,p.progress + '%'].forEach((v,i) => {
+      const td = document.createElement('td'); td.textContent = v;
+      if (i === 0) {
+        td.textContent = ''; const name = document.createElement('span'); name.className = 'project-name';
+        const mark = document.createElement('span'); mark.className = 'project-mark'; mark.textContent = p.name[0]; mark.setAttribute('aria-hidden','true');
+        name.append(mark, p.name); td.append(name);
+      }
+      if (i === 2) { td.textContent = ''; const badge = document.createElement('span'); badge.className = 'data-badge ' + v.toLowerCase(); badge.textContent = v; td.append(badge); }
+      if (i === 3) {
+        td.textContent = ''; const meter = document.createElement('span'); meter.className = 'progress-cell';
+        const track = document.createElement('span'); track.className = 'progress-track'; track.setAttribute('aria-hidden','true');
+        const fill = document.createElement('span'); fill.style.width = p.progress + '%'; track.append(fill); meter.append(track, v); td.append(meter);
+      }
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  if (!rows.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 4; td.textContent = 'No records found.'; tr.append(td); tbody.append(tr); }
+  document.getElementById('record-count').textContent = rows.length + ' records';
+  document.querySelectorAll('[data-sort]').forEach(b => {
+    if (b.dataset.sort === sortKey) b.parentElement.setAttribute('aria-sort', direction === 1 ? 'ascending' : 'descending');
+    else b.parentElement.removeAttribute('aria-sort');
+  });
+}
+search.oninput = render;
+document.querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { direction = b.dataset.sort === sortKey ? -direction : 1; sortKey = b.dataset.sort; render(); });
+render();
+</script>
+</body>
+</html>

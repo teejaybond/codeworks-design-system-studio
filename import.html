@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File import | Design System Studio</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css"></head>
+<body><main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+<nav class="studio-nav" aria-label="Studio pages">
+    <a class="studio-overview" href="preview.html">Overview</a>
+    <details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details>
+    <a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a><details class="studio-group" name="studio-sections"><summary class="group-current">Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html" aria-current="page">File import</a></div></details>
+  <a href="feedback.html">Feedback</a><a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <a class="import-back-link" href="tables.html">← Record tables</a>
+  <div class="import-heading"><div><p class="eyebrow page-intro">Data display · File import</p><h1>Import records</h1>
+    <p class="page-intro">Import workspace records from a CSV file.</p></div>
+    <button id="download-template">↓ Download template</button>
+  </div>
+  <ol class="import-steps import-stepper panel" aria-label="Import progress">
+    <li data-step="file"><b>1</b><span>Upload</span></li><li data-step="mapping"><b>2</b><span>Validate</span></li>
+    <li data-step="review"><b>3</b><span>Preview</span></li><li data-step="confirm"><b>4</b><span>Confirm</span></li>
+    <li data-step="done"><b>5</b><span>Results</span></li>
+  </ol>
+  <div class="import-layout"><section class="panel import-preview">
+    <p id="import-error" class="demo-error" role="alert" hidden></p>
+    <div id="file-stage">
+      <h2>Upload CSV file</h2><p>Select the file containing your records.</p>
+      <div class="demo-upload-zone import-dropzone" id="import-dropzone">
+        <span class="upload-symbol" aria-hidden="true">↑</span><strong>Drop your CSV file here</strong><small>or select a file from your device</small>
+        <input class="studio-file-input" type="file" id="csv-file" accept=".csv,text/csv">
+        <label class="studio-file-trigger" for="csv-file">Browse files</label>
+        <small>UTF-8 CSV · Up to 1,000 rows · 5 MB maximum</small>
+      </div>
+      <p id="file-info" aria-live="polite"></p><button id="sample-file">Load sample data</button>
+    </div>
+    <div id="mapping-stage" hidden><h2>Validate and map columns</h2><p>Match each required field to a column in the CSV.</p><div id="mapping-fields" class="import-fields"></div></div>
+    <div id="review-stage" hidden><h2>Preview records</h2><p id="review-count"></p>
+      <div class="studio-table-wrap"><table class="studio-table"><thead id="review-head"></thead><tbody id="review-body"></tbody></table></div>
+    </div>
+    <div id="confirm-stage" hidden><h2>Confirm import</h2><p id="confirm-info"></p><p class="import-notice">This Studio preview prepares records locally.</p></div>
+    <div id="done-stage" hidden><h2>Preview complete</h2><p id="done-info" role="status"></p></div>
+    <div class="pattern-actions import-actions">
+      <button id="import-back" hidden>Back</button><button id="import-next" class="primary" disabled>Continue</button>
+      <button id="import-reset" hidden>Import another file</button>
+    </div>
+  </section>
+  <aside class="panel import-guide"><h2>Before you import</h2>
+    <ul><li><strong>Download the template</strong><small>Use the example CSV column format.</small></li>
+      <li><strong>Prepare your records</strong><small>Include project name and team.</small></li>
+      <li><strong>Check column mapping</strong><small>Match fields to the correct CSV headers.</small></li>
+      <li><strong>Review the preview</strong><small>Check the records before confirming.</small></li></ul>
+    <p class="import-notice"><strong>Local preview</strong><br>Nothing is sent to a server from Studio.</p>
+  </aside></div>
+  <section class="panel recent-imports"><h2>Recent imports</h2><p>Results prepared during this Studio session.</p>
+    <div id="recent-results" class="recent-empty">No imports prepared yet.</div>
+  </section>
+</main>
+<script src="studio-runtime.js"></script><script src="shared/csv-studio.js"></script><script src="import-demo.js"></script>
+</body></html>

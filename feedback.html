@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback & loading | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages">
+    <a class="studio-overview" href="preview.html">Overview</a>
+    <details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details>
+    <a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a>
+    <details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details>
+    <a href="feedback.html" aria-current="page">Feedback</a>
+  <a href="charts.html">Analytics</a><a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 7 · Feedback & loading</p>
+  <h1>Feedback states</h1>
+  <p class="page-intro">Communicate progress, completion and empty results with accessible, reusable patterns.</p>
+  <div class="feedback-grid">
+    <section class="panel"><h2>Notifications</h2><p>Preview a dismissible notification.</p>
+      <div class="feedback-buttons"><button data-tone="info">Info</button><button data-tone="success">Success</button><button data-tone="warning">Warning</button><button data-tone="error">Error</button></div>
+    </section>
+    <section class="panel"><h2>Progress</h2><p>Simulate a background task.</p>
+      <div class="feedback-label"><span>Import progress</span><span id="progress-value">35%</span></div>
+      <div class="feedback-track" role="progressbar" aria-label="Import progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35"><div id="progress-fill" style="width:35%"></div></div>
+      <button id="run-progress">Run task</button>
+    </section>
+    <section class="panel"><h2>Loading skeleton</h2><p>Reserve space while content loads.</p>
+      <div id="skeleton-demo" class="feedback-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+      <button id="toggle-loading">Show loaded state</button>
+      <p id="loaded-demo" hidden>Project details are ready.</p>
+    </section>
+    <section class="panel"><h2>Empty state</h2><div class="feedback-empty"><span aria-hidden="true">✧</span><strong>No projects yet</strong><p>Create a project to get started.</p><button id="empty-action">Create project</button></div></section>
+  </div>
+</main>
+<div id="feedback-toasts" class="feedback-toasts"></div>
+<script src="studio-runtime.js"></script><script src="feedback-demo.js"></script>
+</body>
+</html>

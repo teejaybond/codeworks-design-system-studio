@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Charts & analytics | Design System Studio</title>
+  <link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-theme.css">
+</head>
+<body>
+<main>
+  <header><span class="mark" aria-hidden="true">✦</span><a href="preview.html">Design System Studio</a><button style="margin-left:auto" id="theme" aria-pressed="false">Dark preview</button></header>
+  <nav class="studio-nav" aria-label="Studio pages">
+    <a class="studio-overview" href="preview.html">Overview</a>
+    <details class="studio-group" name="studio-sections"><summary>Foundations</summary><div class="studio-menu"><a href="colors.html">Colors & typography</a><a href="layout.html">Shape & spacing</a><a href="motion.html">Icons & motion</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Core UI</summary><div class="studio-menu"><a href="actions.html">Actions</a><a href="surfaces.html">Surfaces</a><a href="status.html">Status</a></div></details>
+    <details class="studio-group" name="studio-sections"><summary>Forms</summary><div class="studio-menu"><a href="forms.html">Form essentials</a><a href="selection.html">Selection</a><a href="datetime.html">Date & time</a><a href="uploads.html">Uploads</a><a href="specialized.html">Specialized inputs</a><a href="form-patterns.html">Form patterns</a></div></details>
+    <a href="navigation.html">Navigation</a><a href="overlays.html">Overlays</a>
+    <details class="studio-group" name="studio-sections"><summary>Data display</summary><div class="studio-menu"><a href="data-display.html">Overview</a><a href="tables.html">Tables</a><a href="import.html">File import</a></div></details>
+    <a href="feedback.html">Feedback</a><a href="charts.html" aria-current="page">Analytics</a>
+  <a href="dashboards.html">Dashboards</a></nav>
+  <p class="eyebrow page-intro">Phase 8 · Charts & analytics</p>
+  <h1>Chart library</h1>
+  <p class="page-intro">Explore 15 visualization types, inspect their data and choose the right chart for your application.</p>
+  <section class="panel chart-detail" aria-label="Selected chart">
+    <div class="chart-detail-heading"><div><p class="eyebrow" id="chart-category"></p><h2 id="chart-title"></h2><p id="chart-description"></p></div>
+      <label>Dataset <select id="period"><option value="sample">Sample data</option><option value="alternate">Alternate data</option><option value="empty">No data</option></select></label>
+    </div>
+    <div id="chart-visual" class="chart-visual"></div>
+    <details class="chart-data"><summary>View data table</summary><div class="studio-table-wrap"><table class="studio-table" id="chart-table"></table></div></details>
+  </section>
+  <section class="chart-gallery-section">
+    <div class="chart-gallery-heading"><h2>Chart gallery</h2><label>Category <select id="category-filter">
+      <option value="All">All categories</option><option>Comparison</option><option>Trend</option><option>Composition</option><option>Distribution</option><option>Relationship</option><option>Performance</option>
+    </select></label></div>
+    <div id="chart-gallery" class="chart-gallery"></div>
+  </section>
+</main>
+<script src="studio-runtime.js"></script><script src="shared/chart-engine-studio.js"></script><script src="charts-demo.js"></script>
+</body>
+</html>

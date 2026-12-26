@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar workspace | Dashboard Studio</title>
+  <link rel="stylesheet" href="dashboard-app.css">
+</head>
+<body class="dashboard-app">
+<svg class="dash-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="di-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol><symbol id="di-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol><symbol id="di-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 14h3"/></symbol><symbol id="di-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol><symbol id="di-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5M4 20h16M8 15l4-5 4 3 5-8"/></symbol><symbol id="di-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol><symbol id="di-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol><symbol id="di-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol><symbol id="di-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol><symbol id="di-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m7 10 5 5 5-5"/></symbol><symbol id="di-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></symbol><symbol id="di-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="di-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></symbol><symbol id="di-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></symbol><symbol id="di-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="di-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7a3 3 0 0 1 3 3v12a4 4 0 0 0-4-2H4V5Zm10 3a3 3 0 0 1 3-3h3v13h-3a4 4 0 0 0-3 2"/></symbol></svg>
+<a class="dash-skip" href="#dashboard-main">Skip to dashboard</a>
+<div class="dash-app">
+  <aside class="dash-sidebar" id="dash-sidebar" aria-label="Workspace navigation">
+    <button type="button" class="dash-icon-button dash-sidebar-close" id="close-navigation" aria-label="Close navigation">×</button>
+    <a class="dash-brand" href="preview.html" aria-label="Northstar, return to Design System Studio"><span class="dash-brand-mark" aria-hidden="true">✦</span><span>Northstar<small>Workspace</small></span></a>
+    <div class="dash-workspace"><span class="dash-workspace-avatar">N</span><span><strong>Northstar team</strong><small>Workspace</small></span></div>
+    <p class="dash-nav-label">Dashboards</p>
+    <nav class="dash-nav"><button type="button" class="dash-nav-item" data-template="executive" aria-current="page"><svg class="dash-icon" aria-hidden="true"><use href="#di-grid"/></svg><span>Overview</span></button>
+<button type="button" class="dash-nav-item" data-template="operations" ><svg class="dash-icon" aria-hidden="true"><use href="#di-activity"/></svg><span>Operations</span></button>
+<button type="button" class="dash-nav-item" data-template="finance" ><svg class="dash-icon" aria-hidden="true"><use href="#di-wallet"/></svg><span>Finance</span></button>
+<button type="button" class="dash-nav-item" data-template="project" ><svg class="dash-icon" aria-hidden="true"><use href="#di-layers"/></svg><span>Projects</span></button>
+<button type="button" class="dash-nav-item" data-template="analytics" ><svg class="dash-icon" aria-hidden="true"><use href="#di-chart"/></svg><span>Product analytics</span></button></nav>
+    <div class="dash-sidebar-bottom"><a class="dash-nav-item" href="preview.html"><svg class="dash-icon" aria-hidden="true"><use href="#di-book"/></svg><span>Design System Studio</span></a>
+      <details class="dash-account-menu" id="account-menu">
+        <summary class="dash-account"><span class="dash-avatar" id="account-avatar">AM</span><span><strong id="account-name">Alex Morgan</strong><small>Workspace admin</small></span>
+          <svg class="dash-icon account-chevron" aria-hidden="true"><use href="#di-chevron"/></svg>
+        </summary>
+        <div class="dash-account-popover">
+          <button type="button" data-account-action="profile"><svg class="dash-icon" aria-hidden="true"><use href="#di-users"/></svg> Profile</button>
+          <button type="button" data-account-action="settings"><svg class="dash-icon" aria-hidden="true"><use href="#di-settings"/></svg> Settings</button>
+          <div class="dash-menu-divider"></div>
+          <button type="button" class="dash-logout" data-account-action="logout"><svg class="dash-icon" aria-hidden="true"><use href="#di-logout"/></svg> Log out</button>
+        </div>
+      </details>
+    </div>
+  </aside>
+  <button type="button" class="dash-scrim" id="nav-scrim" aria-label="Close navigation" hidden></button>
+  <div class="dash-body">
+    <header class="dash-topbar">
+      <button class="dash-icon-button dash-mobile-menu" id="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="dash-sidebar"><svg class="dash-icon" aria-hidden="true"><use href="#di-menu"/></svg></button>
+      <div class="dash-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>Dashboards</strong></div>
+      <div class="dash-top-actions">
+        <button type="button" class="dash-search" id="open-search" aria-label="Search workspace" aria-haspopup="dialog"><svg class="dash-icon" aria-hidden="true"><use href="#di-search"/></svg><span>Search anything…</span><kbd aria-hidden="true">⌘ K</kbd></button>
+        <button class="dash-icon-button" id="theme" aria-label="Switch color theme" aria-pressed="false"><svg class="dash-icon" aria-hidden="true"><use href="#di-sun"/></svg></button>
+        <button type="button" class="dash-top-avatar" id="open-profile" aria-label="Open profile">AM</button>
+      </div>
+    </header>
+    <main id="dashboard-main" class="dash-main">
+      <div class="dash-heading">
+        <div><div class="dash-eyebrow"><span></span> Workspace dashboard</div><h1 id="dashboard-title">Executive overview</h1><p id="dashboard-description"></p></div>
+        <div class="dash-heading-actions">
+          <label class="dash-select"><svg class="dash-icon" aria-hidden="true"><use href="#di-calendar"/></svg><select id="range" aria-label="Reporting period"><option value="month">Last 30 days</option><option value="week">Last 7 days</option><option value="quarter">Last 90 days</option></select><svg class="dash-icon" aria-hidden="true"><use href="#di-chevron"/></svg></label>
+          <button class="dash-primary" id="export-dashboard"><svg class="dash-icon" aria-hidden="true"><use href="#di-download"/></svg> Export records</button>
+        </div>
+      </div>
+      <div class="dash-section-label"><h2>Key metrics</h2><span>Compared with previous period</span></div>
+      <div class="dash-metrics" id="dashboard-metrics"></div>
+      <div class="dash-analytics">
+        <section class="dash-card dash-trend">
+          <div class="dash-card-heading"><div><div class="dash-card-kicker"><span class="dash-dot"></span> Performance</div><h2 id="trend-title"></h2><p>Movement over the selected period</p></div>
+            <label class="dash-chart-select"><select id="visual-type" aria-label="Trend chart type"><option value="area">Area</option><option value="line">Line</option><option value="bar">Bar</option></select><svg class="dash-icon" aria-hidden="true"><use href="#di-chevron"/></svg></label></div>
+          <div class="dash-chart-summary"><strong id="trend-total"></strong><span><i></i> Selected period</span></div>
+          <div id="dashboard-chart" class="dash-chart"></div>
+          <div class="dash-chart-key">
+            <span><i></i> Current period</span>
+            <label><input type="checkbox" id="compare-period" checked><i></i> Previous period</label>
+          </div>
+          <details class="dash-data-details"><summary>View trend data</summary><div id="trend-data"></div></details>
+        </section>
+        <section class="dash-card dash-breakdown">
+          <div class="dash-card-kicker"><span class="dash-dot teal"></span> Distribution</div><h2 id="breakdown-title"></h2><p>Share by category</p>
+          <div id="dashboard-donut" class="dash-donut"></div><ul id="dashboard-legend" class="dash-legend"></ul>
+        </section>
+      </div>
+      <div class="dash-work-queue">
+      <section class="dash-card dash-records">
+        <div class="dash-card-heading"><div><div class="dash-card-kicker"><span class="dash-dot amber"></span> Workspace records</div><h2 id="records-title"></h2><p>Review the latest records in this workspace</p></div><span id="record-count" class="dash-count" aria-live="polite"></span></div>
+        <label class="dash-record-filter"><svg class="dash-icon" aria-hidden="true"><use href="#di-search"/></svg><input type="search" id="dashboard-search" placeholder="Filter records…" aria-label="Filter records"></label>
+        <div class="dash-table-scroll"><table class="dash-table"><thead><tr><th scope="col">Record</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Value</th><th scope="col"><span class="dash-sr">Action</span></th></tr></thead><tbody id="dashboard-records"></tbody></table></div>
+      </section>
+      <section class="dash-card dash-attention" aria-labelledby="attention-title">
+        <div class="dash-card-kicker"><span class="dash-dot amber"></span> Follow up</div>
+        <h2 id="attention-title">Needs attention</h2><p>Records awaiting review or planning</p>
+        <div id="attention-list" class="dash-attention-list"></div>
+      </section>
+      </div>
+      <footer class="dash-footer"><span>Northstar workspace</span><span>Interactive design preview · Sample data</span></footer>
+    </main>
+  </div>
+</div>
+<select id="template" hidden aria-label="Dashboard template"><option value="executive">Executive</option><option value="operations">Operations</option><option value="finance">Finance</option><option value="project">Projects</option><option value="analytics">Analytics</option></select>
+<dialog id="record-dialog" class="dash-dialog" aria-labelledby="record-title"><div class="dash-card-kicker"><span class="dash-dot"></span> Record details</div><h2 id="record-title"></h2><dl id="record-detail"></dl><button class="dash-primary" id="close-record">Close</button></dialog>
+<svg class="dash-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="di-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m9 3 1 3h4l1-3 3 2-1 3 3 2 2-1v6l-3 1-2 3 1 2-4 1-2-3-3 1-2-3 2-2-1-3-3-1 1-4 3 1 2-3Z"/></symbol>
+  <symbol id="di-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5m5-12 4 4-4 4m-7-4h11"/></symbol>
+</svg>
+<dialog id="search-dialog" class="dash-search-dialog" aria-labelledby="search-title">
+  <h2 id="search-title" class="dash-sr">Search workspace</h2>
+  <div class="dash-search-input"><svg class="dash-icon" aria-hidden="true"><use href="#di-search"/></svg>
+    <input id="search-query" type="search" placeholder="Search dashboards and records…" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="search-results" autocomplete="off" aria-label="Search workspace">
+    <button type="button" id="close-search" aria-label="Close search">Esc</button>
+  </div>
+  <p class="dash-search-caption" id="search-caption">Quick navigation</p>
+  <div id="search-results" role="listbox" aria-label="Search results"></div>
+  <footer class="dash-search-footer"><span>↑ ↓ Navigate</span><span>Enter Select</span><span>Esc Close</span></footer>
+</dialog>
+<dialog id="account-dialog" class="dash-dialog dash-account-dialog" aria-labelledby="account-dialog-title">
+  <div class="dash-card-kicker"><span class="dash-dot"></span> Account</div>
+  <h2 id="account-dialog-title"></h2><div id="account-dialog-content"></div>
+  <div class="dash-dialog-actions"><button type="button" id="account-cancel" class="dash-secondary">Cancel</button><button type="button" id="account-confirm" class="dash-primary">Save</button></div>
+</dialog>
+<dialog id="signed-out-dialog" class="dash-dialog" aria-labelledby="signed-out-title">
+  <h2 id="signed-out-title">Signed out of preview</h2><p>This is a local design preview. Return to the workspace to continue.</p>
+  <button type="button" class="dash-primary" id="return-preview">Return to workspace</button>
+</dialog>
+<script src="shared/chart-engine-studio.js"></script><script src="dashboard-chart.js"></script><script src="dashboards-demo.js"></script><script src="dashboard-ui.js"></script><script src="dashboard-account-search.js"></script>
+</body>
+</html>
