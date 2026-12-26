@@ -19,7 +19,8 @@
     "examples",
     "portable",
     "adapters",
-    "PORTABLE.md"
+    "PORTABLE.md",
+    "COMPONENTS.md"
   ],
   "exports": {
     "./react": "./react/index.ts",
