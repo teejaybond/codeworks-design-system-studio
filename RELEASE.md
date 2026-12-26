@@ -5,13 +5,13 @@
 From the design-system directory run `npm ci` followed by
 `npm run release:pack`. The command runs tests, type-checks React,
 compiles Tailwind and creates a versioned tarball and SHA-256 checksum in
-`releases/`. The package is private and is not published automatically.
+`releases/`. The package is not published to npm automatically.
 
 ## Install
 
 Install the tarball in the Laravel frontend project using
 `npm install /path/to/design-system-studio-ui-1.0.0.tgz`.
-React 19 and Tailwind CSS 4 are peer dependencies. Inertia is needed for the
+React 19 and Tailwind CSS 4 are optional peer dependencies for the corresponding integrations. Inertia is needed for the
 Inertia example. Copy the Blade components from the installed package's
 `blade/` directory into `resources/views/components/` and register the
 Alpine search provider with the host's Alpine instance.

@@ -1,19 +1,76 @@
-# Design System Studio
+# Codeworks Design System Studio
 
-Shared visual tokens and starter components for two Laravel stacks.
+Reusable design tokens and modern UI components for any backend.
 
-## Install from GitHub
+## Supported integrations
+
+| Frontend | Setup |
+| --- | --- |
+| React 19 / Inertia | React component library and compiled Tailwind CSS |
+| Laravel Blade / Livewire / Alpine | Blade components and Alpine search provider |
+| Vue 3 | Button and Badge source components |
+| Svelte 5 | Button and Badge source components |
+| Angular | Standalone Button and Badge components |
+| HTML / CSS | Framework-independent styles and native dialog helper |
+
+Vue, Svelte and Angular wrappers are an initial set. Validate them in your
+host application before production use.
+
+## Install
+
+Install the current GitHub branch in your frontend project with Node.js and npm.
 
 ```sh
-npm install github:teejaybond/codeworks-design-system-studio#v1.0.0
+npm install github:teejaybond/codeworks-design-system-studio#main
 ```
 
-Import `@design-system-studio/ui/react` for React components and
-`@design-system-studio/ui/styles.css` for the precompiled styles.
-For Blade, copy the package's `blade/` components into your Laravel
-application and register the Alpine search provider as described in
-[INTEGRATION.md](INTEGRATION.md). The package requires React 19 and
-Tailwind CSS 4 as peers. See [RELEASE.md](RELEASE.md) for setup and releases.
+For a reproducible build, pin a commit SHA in place of `main`. The
+`v1.0.0` tag contains the earlier Laravel and React release and does not
+include the portable adapters.
+
+### HTML, Vue, Svelte or Angular
+
+Import the shared tokens and portable component styles once in your app's
+global CSS or JavaScript entry point.
+
+```js
+import '@design-system-studio/ui/tokens.css';
+import '@design-system-studio/ui/portable.css';
+```
+
+For native HTML, use classes such as `ds-button ds-primary` and
+`ds-badge ds-badge-success`. For Vue, Svelte and Angular, see working
+import examples and dialog setup in [PORTABLE.md](PORTABLE.md).
+
+### React or Inertia
+
+Install React 19 and React DOM 19 in your host app if they are not present.
+Import the compiled stylesheet and components in your frontend.
+
+```tsx
+import '@design-system-studio/ui/styles.css';
+import { Button, Badge } from '@design-system-studio/ui/react';
+
+export function Example() {
+  return <><Button>Save</Button><Badge tone="success">Active</Badge></>;
+}
+```
+
+Use your host's existing Inertia navigation and form handling where needed.
+Tailwind CSS 4 is needed only if you choose the Tailwind source integration.
+
+### Laravel Blade and Livewire
+
+Copy the installed package's `blade/` components into
+`resources/views/components/`. Register the Alpine search provider with
+your host's Alpine instance as described in [INTEGRATION.md](INTEGRATION.md).
+Import the compiled stylesheet in your frontend entry point.
+
+## More setup
+
+- [Portable integrations](PORTABLE.md) covers framework imports and native dialogs.
+- [Laravel integration](INTEGRATION.md) covers Blade and Alpine contracts.
+- [Release instructions](RELEASE.md) and [quality checks](QUALITY.md) cover validation.
 
 ## Develop
 

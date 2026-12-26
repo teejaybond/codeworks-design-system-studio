@@ -1,19 +1,38 @@
 {
   "name": "@design-system-studio/ui",
-  "version": "1.0.0",
-  "private": true,
+  "version": "1.1.0",
+  "private": false,
   "type": "module",
   "files": [
-    "react", "blade", "alpine", "shared", "!shared/*.test.mjs",
-    "foundation.css", "tokens.css", "dist/design-system.css",
-    "README.md", "INTEGRATION.md", "RELEASE.md", "QUALITY.md", "examples"
+    "react",
+    "blade",
+    "alpine",
+    "shared",
+    "!shared/*.test.mjs",
+    "foundation.css",
+    "tokens.css",
+    "dist/design-system.css",
+    "README.md",
+    "INTEGRATION.md",
+    "RELEASE.md",
+    "QUALITY.md",
+    "examples",
+    "portable",
+    "adapters",
+    "PORTABLE.md"
   ],
   "exports": {
     "./react": "./react/index.ts",
     "./styles.css": "./dist/design-system.css",
     "./tailwind.css": "./tokens.css",
     "./alpine/search-palette": "./alpine/search-palette.js",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./portable.css": "./portable/components.css",
+    "./tokens.css": "./foundation.css",
+    "./portable.js": "./portable/controls.js",
+    "./vue/*": "./adapters/vue/*",
+    "./svelte/*": "./adapters/svelte/*",
+    "./angular": "./adapters/angular/index.ts"
   },
   "scripts": {
     "test": "node --test shared/*.test.mjs",
@@ -24,11 +43,7 @@
   },
   "peerDependencies": {
     "react": "^19.0.0",
-    "tailwindcss": "^4.0.0"
-  },
-  "dependencies": {
-    "@inertiajs/react": "^2.0.0",
-    "react": "^19.0.0",
+    "tailwindcss": "^4.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
@@ -36,6 +51,20 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "@inertiajs/react": "^2.0.0",
+    "react-dom": "^19.0.0",
+    "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "tailwindcss": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
   }
 }

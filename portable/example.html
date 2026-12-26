@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portable Studio example</title>
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="./components.css">
+</head><body>
+<main class="ds-card">
+<h1>Project workspace</h1>
+<span class="ds-badge ds-badge-success">Active</span>
+<button type="button" class="ds-button ds-primary" data-ds-open="preferences">Preferences</button>
+<dialog class="ds-dialog" id="preferences" aria-labelledby="preferences-title">
+<h2 id="preferences-title">Preferences</h2>
+<button type="button" class="ds-button ds-secondary" data-ds-close>Close</button>
+</dialog>
+</main>
+<script type="module">
+import { bindDialogs } from './controls.js';
+bindDialogs();
+</script>
+</body></html>

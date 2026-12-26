@@ -1,0 +1,43 @@
+/* Load foundation.css first. No framework or build tool required. */
+.ds-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  min-height:2.75rem; padding:.625rem 1rem; border:1px solid transparent;
+  border-radius:var(--ds-radius-control); font:inherit; font-weight:600;
+  cursor:pointer; transition:background-color var(--ds-duration-fast,120ms) ease;
+}
+.ds-button:focus-visible, .ds-control:focus-visible {
+  outline:2px solid var(--ds-color-focus); outline-offset:2px;
+}
+.ds-button:disabled { opacity:.55; cursor:not-allowed; }
+.ds-button.ds-primary { background:var(--ds-color-brand-600); color:white; }
+.ds-button.ds-primary:hover:not(:disabled) { background:var(--ds-color-brand-700); }
+.ds-button.ds-secondary, .ds-button.ds-outline {
+  background:var(--ds-color-surface); color:var(--ds-color-ink); border-color:var(--ds-color-line);
+}
+.ds-button.ds-ghost { background:transparent; color:var(--ds-color-ink); }
+.ds-button.ds-danger { background:var(--ds-color-danger); color:white; }
+.ds-button.ds-sm { min-height:2rem; padding:.375rem .75rem; font-size:.875rem; }
+.ds-button.ds-lg { min-height:3.25rem; padding:.75rem 1.25rem; }
+.ds-badge { display:inline-flex; align-items:center; border-radius:var(--ds-radius-pill); padding:.25rem .625rem; font-size:.75rem; font-weight:600; }
+.ds-badge-info { background:var(--ds-color-brand-50); color:var(--ds-color-brand-700); }
+.ds-badge-success { background:var(--ds-color-success-surface); color:var(--ds-color-success); }
+.ds-badge-warning { background:var(--ds-color-warning-surface); color:var(--ds-color-warning); }
+.ds-badge-error { background:var(--ds-color-danger-surface); color:var(--ds-color-danger); }
+.ds-card, .ds-alert, .ds-dialog {
+  color:var(--ds-color-ink); background:var(--ds-color-surface);
+  border:1px solid var(--ds-color-line); border-radius:var(--ds-radius-panel); padding:1.5rem;
+}
+.ds-alert { border-radius:var(--ds-radius-control); }
+.ds-alert-info { background:var(--ds-color-brand-50); }
+.ds-alert-success { background:var(--ds-color-success-surface); }
+.ds-alert-warning { background:var(--ds-color-warning-surface); }
+.ds-alert-error { background:var(--ds-color-danger-surface); }
+.ds-control {
+  box-sizing:border-box; width:100%; min-height:2.75rem; padding:.625rem .75rem;
+  font:inherit; color:var(--ds-color-ink); background:var(--ds-color-surface);
+  border:1px solid var(--ds-color-line); border-radius:var(--ds-radius-control);
+}
+.ds-control[aria-invalid="true"] { border-color:var(--ds-color-danger); }
+.ds-dialog { max-width:min(32rem, calc(100% - 2rem)); }
+.ds-dialog::backdrop { background:rgb(15 23 42 / .55); }
+@media (prefers-reduced-motion:reduce) { .ds-button { transition:none; } }
